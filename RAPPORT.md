@@ -1,7 +1,12 @@
 # Rapport de Projet Approfondi : Système de Gestion de Maintenance Informatique
 
 ## 1. Introduction & Vision
-Ce projet vise à moderniser la gestion opérationnelle d'une entreprise de maintenance informatique. L'objectif est de centraliser les flux de travail, d'améliorer la traçabilité des interventions et d'offrir une interface utilisateur intuitive et performante.
+Ce projet est le résultat d'un travail collaboratif réalisé par :
+*   **Saad Abbad Andaloussi**
+*   **Salma Laati**
+*   **Anas Bougela**
+
+Il vise à moderniser la gestion opérationnelle d'une entreprise de maintenance informatique. L'objectif est de centraliser les flux de travail, d'améliorer la traçabilité des interventions et d'offrir une interface utilisateur intuitive et performante.
 
 ## 2. Architecture et Stack Technologique (Détails)
 L'application exploite pleinement les capacités de la version 7.4 de Symfony :
