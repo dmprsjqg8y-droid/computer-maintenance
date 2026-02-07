@@ -1,0 +1,71 @@
+{% extends 'layout.html.twig' %}
+
+{% block title %}{{ client.fullName }} - Computer Maintenance{% endblock %}
+
+{% block content %}
+<div class="fade-in">
+    <div class="d-flex justify-between align-center mb-3">
+        <h1>Client Details</h1>
+        <a href="{{ path('app_client_edit', {'id': client.id}) }}" class="btn btn-primary">Edit</a>
+    </div>
+
+    <div class="card">
+        <h2 class="card-title">{{ client.fullName }}</h2>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-xl); margin-top: var(--spacing-lg);">
+            <div>
+                <p><strong>First Name:</strong> {{ client.firstName }}</p>
+                <p><strong>Last Name:</strong> {{ client.lastName }}</p>
+                <p><strong>Email:</strong> {{ client.email }}</p>
+                <p><strong>Phone:</strong> {{ client.phone ?? 'N/A' }}</p>
+            </div>
+            <div>
+                <p><strong>Company:</strong> {{ client.company ?? 'N/A' }}</p>
+                <p><strong>Department:</strong> {{ client.department ?? 'N/A' }}</p>
+                <p><strong>Registered:</strong> {{ client.createdAt|date('Y-m-d H:i') }}</p>
+                <p><strong>Total Requests:</strong> {{ client.maintenanceRequests|length }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card" style="margin-top: var(--spacing-lg);">
+        <h3 class="card-title">Maintenance Requests</h3>
+        <div class="table-container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Request ID</th>
+                        <th>Title</th>
+                        <th>Computer</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for request in client.maintenanceRequests %}
+                    <tr>
+                        <td>#{{ request.id }}</td>
+                        <td>{{ request.title }}</td>
+                        <td>{{ request.computer.brand }} {{ request.computer.model }}</td>
+                        <td><span class="badge badge-{{ request.priority|lower }}">{{ request.priority }}</span></td>
+                        <td><span class="badge badge-{{ request.status|lower|replace({' ': '-'}) }}">{{ request.status }}</span></td>
+                        <td>{{ request.createdAt|date('Y-m-d') }}</td>
+                        <td>
+                            <a href="{{ path('app_maintenance_show', {'id': request.id}) }}" class="btn btn-sm btn-primary">View</a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center" style="color: var(--text-muted);">No maintenance requests for this client</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <a href="{{ path('app_client_index') }}" class="btn btn-secondary" style="margin-top: var(--spacing-lg);">← Back to List</a>
+</div>
+{% endblock %}

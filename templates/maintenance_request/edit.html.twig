@@ -1,0 +1,141 @@
+{% extends 'layout.html.twig' %}
+
+{% block title %}Edit Request #{{ maintenance_request.id }} - CompMaint{% endblock %}
+
+{% block content %}
+<div class="fade-in">
+    <div class="d-flex justify-between align-center mb-3">
+        <div>
+            <h1 class="mb-1">Edit Maintenance Request</h1>
+            <p style="color: var(--text-secondary);">Updating request <strong>#{{ maintenance_request.id }}</strong> created on {{ maintenance_request.createdAt|date('F j, Y') }}</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="{{ path('app_maintenance_show', {'id': maintenance_request.id}) }}" class="btn btn-secondary">View Details</a>
+            <a href="{{ path('app_maintenance_index') }}" class="btn btn-secondary">← Back</a>
+        </div>
+    </div>
+
+    <div class="card" style="padding: 0; overflow: hidden; background: rgba(30, 41, 59, 0.4);">
+        {{ form_start(form) }}
+            <!-- Section 0: Client Selection -->
+            <div style="padding: var(--spacing-xl); border-bottom: 1px solid var(--border); background: rgba(99, 102, 241, 0.05);">
+                <h3 style="display: flex; align-items: center; gap: var(--spacing-sm); margin-bottom: var(--spacing-lg); color: var(--primary-light);">
+                    <span>👥</span> Customer Information
+                </h3>
+                <div class="form-group">
+                    {{ form_label(form.client, null, {'label_attr': {'class': 'form-label'}}) }}
+                    {{ form_widget(form.client, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(form.client) }}
+                </div>
+            </div>
+
+            <!-- Section 1: Issue Details -->
+            <div style="padding: var(--spacing-xl); border-bottom: 1px solid var(--border); background: rgba(255, 255, 255, 0.02);">
+                <h3 style="display: flex; align-items: center; gap: var(--spacing-sm); margin-bottom: var(--spacing-lg);">
+                    <span>📝</span> Issue Information
+                </h3>
+                
+                <div class="form-group">
+                    {{ form_label(form.title, null, {'label_attr': {'class': 'form-label'}}) }}
+                    {{ form_widget(form.title, {'attr': {'class': 'form-control', 'placeholder': 'What needs to be fixed?'}}) }}
+                    {{ form_errors(form.title) }}
+                </div>
+
+                <div class="form-group">
+                    {{ form_label(form.description, null, {'label_attr': {'class': 'form-label'}}) }}
+                    {{ form_widget(form.description, {'attr': {'class': 'form-control', 'style': 'min-height: 120px;', 'placeholder': 'Provide as much detail as possible...'}}) }}
+                    {{ form_errors(form.description) }}
+                </div>
+            </div>
+
+            <!-- Section 2: Assignment & Asset -->
+            <div style="padding: var(--spacing-xl); background: rgba(255, 255, 255, 0.01);">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--spacing-xl);">
+                    
+                    <div class="asset-section">
+                        <h4 style="display: flex; align-items: center; gap: var(--spacing-sm); margin-bottom: var(--spacing-md); color: var(--primary-light);">
+                            <span>💻</span> Asset Mapping
+                        </h4>
+                        
+                        <div class="form-group">
+                            {{ form_label(form.computer, null, {'label_attr': {'class': 'form-label'}}) }}
+                            {{ form_widget(form.computer, {'attr': {'class': 'form-control'}}) }}
+                            {{ form_errors(form.computer) }}
+                        </div>
+                    </div>
+
+                    <div class="workflow-section">
+                        <h4 style="display: flex; align-items: center; gap: var(--spacing-sm); margin-bottom: var(--spacing-md); color: var(--secondary);">
+                            <span>⚙️</span> Workflow & Status
+                        </h4>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md);">
+                            <div class="form-group">
+                                {{ form_label(form.status, null, {'label_attr': {'class': 'form-label'}}) }}
+                                {{ form_widget(form.status, {'attr': {'class': 'form-control'}}) }}
+                                {{ form_errors(form.status) }}
+                            </div>
+                            <div class="form-group">
+                                {{ form_label(form.priority, null, {'label_attr': {'class': 'form-label'}}) }}
+                                {{ form_widget(form.priority, {'attr': {'class': 'form-control'}}) }}
+                                {{ form_errors(form.priority) }}
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            {{ form_label(form.technician, null, {'label_attr': {'class': 'form-label'}}) }}
+                            {{ form_widget(form.technician, {'attr': {'class': 'form-control'}}) }}
+                            {{ form_errors(form.technician) }}
+                        </div>
+
+                        <div class="form-group">
+                            {{ form_label(form.estimatedCost, null, {'label_attr': {'class': 'form-label'}}) }}
+                            <div style="position: relative;">
+                                <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted);">$</span>
+                                {{ form_widget(form.estimatedCost, {'attr': {'class': 'form-control', 'style': 'padding-left: 25px;'}}) }}
+                            </div>
+                            {{ form_errors(form.estimatedCost) }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer: Actions -->
+            <div style="padding: var(--spacing-lg) var(--spacing-xl); background: rgba(15, 23, 42, 0.5); border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <span>💾</span> Save Changes
+                    </button>
+                    <a href="{{ path('app_maintenance_index') }}" class="btn btn-secondary">Cancel</a>
+                </div>
+
+                <div style="opacity: 0.7; transition: opacity 0.3s; cursor: help;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.7">
+                    <form method="post" action="{{ path('app_maintenance_delete', {'id': maintenance_request.id}) }}" onsubmit="return confirm('Are you sure you want to permanently delete this request?');">
+                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ maintenance_request.id) }}">
+                        <button class="btn btn-sm btn-danger" style="background: transparent; border: 1px solid var(--danger); color: var(--danger); font-weight: normal;">
+                            🗑️ Delete Request
+                        </button>
+                    </form>
+                </div>
+            </div>
+        {{ form_end(form) }}
+    </div>
+</div>
+
+<style>
+    .form-control {
+        background: rgba(15, 23, 42, 0.6) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    }
+    .form-control:focus {
+        border-color: var(--primary) !important;
+        box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1) !important;
+    }
+    .asset-section, .workflow-section {
+        background: rgba(255, 255, 255, 0.03);
+        padding: var(--spacing-lg);
+        border-radius: var(--radius-md);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+</style>
+{% endblock %}

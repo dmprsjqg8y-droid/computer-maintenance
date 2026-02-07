@@ -1,0 +1,58 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<div class="sidebar slide-in">
+    <div class="sidebar-brand">💻 CompMaint</div>
+    
+    <ul class="sidebar-nav">
+        <li class="sidebar-nav-item">
+            <a href="{{ path('app_dashboard') }}" class="sidebar-nav-link {% if app.request.get('_route') == 'app_dashboard' %}active{% endif %}">
+                <span>📊</span>
+                <span>Dashboard</span>
+            </a>
+        </li>
+        <li class="sidebar-nav-item">
+            <a href="{{ path('app_computer_index') }}" class="sidebar-nav-link {% if app.request.get('_route') starts with 'app_computer' %}active{% endif %}">
+                <span>💻</span>
+                <span>Computers</span>
+            </a>
+        </li>
+        <li class="sidebar-nav-item">
+            <a href="{{ path('app_maintenance_index') }}" class="sidebar-nav-link {% if app.request.get('_route') starts with 'app_maintenance' %}active{% endif %}">
+                <span>🔧</span>
+                <span>Maintenance</span>
+            </a>
+        </li>
+        <li class="sidebar-nav-item">
+            <a href="{{ path('app_client_index') }}" class="sidebar-nav-link {% if app.request.get('_route') starts with 'app_client' %}active{% endif %}">
+                <span>👥</span>
+                <span>Clients</span>
+            </a>
+        </li>
+        <li class="sidebar-nav-item">
+            <a href="{{ path('app_technician_index') }}" class="sidebar-nav-link {% if app.request.get('_route') starts with 'app_technician' %}active{% endif %}">
+                <span>👨‍🔧</span>
+                <span>Technicians</span>
+            </a>
+        </li>
+        <li class="sidebar-nav-item" style="margin-top: auto;">
+            <a href="{{ path('app_logout') }}" class="sidebar-nav-link">
+                <span>🚪</span>
+                <span>Logout</span>
+            </a>
+        </li>
+    </ul>
+</div>
+
+<div class="main-content">
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="alert alert-{{ label }} fade-in">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endfor %}
+
+    {% block content %}{% endblock %}
+</div>
+{% endblock %}

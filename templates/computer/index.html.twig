@@ -1,0 +1,54 @@
+{% extends 'layout.html.twig' %}
+
+{% block title %}Computers - Computer Maintenance{% endblock %}
+
+{% block content %}
+<div class="fade-in">
+    <div class="d-flex justify-between align-center mb-3">
+        <h1>Computers</h1>
+        <a href="{{ path('app_computer_new') }}" class="btn btn-primary">➕ Add Computer</a>
+    </div>
+
+    <div class="card">
+        <div class="table-container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Serial Number</th>
+                        <th>Brand</th>
+                        <th>Model</th>
+                        <th>Processor</th>
+                        <th>RAM</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for computer in computers %}
+                    <tr>
+                        <td><strong>{{ computer.serialNumber }}</strong></td>
+                        <td>{{ computer.brand }}</td>
+                        <td>{{ computer.model }}</td>
+                        <td>{{ computer.processor ?? '-' }}</td>
+                        <td>{{ computer.ram ?? '-' }}</td>
+                        <td>{{ computer.location ?? '-' }}</td>
+                        <td><span class="badge badge-{{ computer.status == 'Active' ? 'success' : 'warning' }}">{{ computer.status }}</span></td>
+                        <td>
+                            <div class="d-flex gap-1">
+                                <a href="{{ path('app_computer_show', {'id': computer.id}) }}" class="btn btn-sm btn-primary">View</a>
+                                <a href="{{ path('app_computer_edit', {'id': computer.id}) }}" class="btn btn-sm btn-secondary">Edit</a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="8" class="text-center" style="color: var(--text-muted);">No computers found</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

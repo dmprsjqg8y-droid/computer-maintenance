@@ -1,0 +1,56 @@
+{% extends 'layout.html.twig' %}
+
+{% block title %}Clients - Computer Maintenance{% endblock %}
+
+{% block content %}
+<div class="fade-in">
+    <div class="d-flex justify-between align-center mb-3">
+        <h1>Clients</h1>
+        <a href="{{ path('app_client_new') }}" class="btn btn-primary">➕ Add Client</a>
+    </div>
+
+    <div class="card">
+        <div class="table-container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Company</th>
+                        <th>Department</th>
+                        <th>Requests</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for client in clients %}
+                    <tr>
+                        <td><strong>{{ client.fullName }}</strong></td>
+                        <td>{{ client.email }}</td>
+                        <td>{{ client.phone ?? 'N/A' }}</td>
+                        <td>{{ client.company ?? 'N/A' }}</td>
+                        <td>{{ client.department ?? 'N/A' }}</td>
+                        <td>{{ client.maintenanceRequests|length }}</td>
+                        <td>
+                            <div class="d-flex gap-1">
+                                <a href="{{ path('app_client_show', {'id': client.id}) }}" class="btn btn-sm btn-primary">View</a>
+                                <a href="{{ path('app_client_edit', {'id': client.id}) }}" class="btn btn-sm btn-secondary">Edit</a>
+                                <form method="post" action="{{ path('app_client_delete', {'id': client.id}) }}" onsubmit="return confirm('Are you sure you want to delete this client?');" style="display:inline;">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ client.id) }}">
+                                    <button class="btn btn-sm btn-danger">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center" style="color: var(--text-muted);">No clients found</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends 'layout.html.twig' %}
+
+{% block title %}Maintenance Requests - Computer Maintenance{% endblock %}
+
+{% block content %}
+<div class="fade-in">
+    <div class="d-flex justify-between align-center mb-3">
+        <h1>Maintenance Requests</h1>
+        <a href="{{ path('app_maintenance_new') }}" class="btn btn-primary">➕ New Request</a>
+    </div>
+
+    <div class="card">
+        <div class="table-container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Computer</th>
+                        <th>Requester</th>
+                        <th>Technician</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for request in maintenance_requests %}
+                    <tr>
+                        <td><strong>#{{ request.id }}</strong></td>
+                        <td>{{ request.title }}</td>
+                        <td>{{ request.computer.brand }} {{ request.computer.model }}</td>
+                        <td>{{ request.requester.fullName }}</td>
+                        <td>{{ request.technician ? request.technician.fullName : 'Unassigned' }}</td>
+                        <td><span class="badge badge-{{ request.priority|lower }}">{{ request.priority }}</span></td>
+                        <td><span class="badge badge-{{ request.status|lower|replace({' ': '-'}) }}">{{ request.status }}</span></td>
+                        <td>{{ request.createdAt|date('Y-m-d') }}</td>
+                        <td>
+                            <div class="d-flex gap-1" style="align-items: center;">
+                                <a href="{{ path('app_maintenance_show', {'id': request.id}) }}" class="btn btn-sm btn-primary">View</a>
+                                <a href="{{ path('app_maintenance_edit', {'id': request.id}) }}" class="btn btn-sm btn-secondary">Edit</a>
+                                <form method="post" action="{{ path('app_maintenance_delete', {'id': request.id}) }}" onsubmit="return confirm('Are you sure you want to permanently delete this request?');" style="display:inline;">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ request.id) }}">
+                                    <button class="btn btn-sm btn-danger">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="9" class="text-center" style="color: var(--text-muted);">No maintenance requests found</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

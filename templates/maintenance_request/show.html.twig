@@ -1,0 +1,71 @@
+{% extends 'layout.html.twig' %}
+
+{% block title %}Request #{{ maintenance_request.id }} - Computer Maintenance{% endblock %}
+
+{% block content %}
+<div class="fade-in">
+    <div class="d-flex justify-between align-center mb-3">
+        <h1>Maintenance Request #{{ maintenance_request.id }}</h1>
+        <a href="{{ path('app_maintenance_edit', {'id': maintenance_request.id}) }}" class="btn btn-primary">Edit</a>
+    </div>
+
+    <div class="card">
+        <h2 class="card-title">{{ maintenance_request.title }}</h2>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-xl); margin-top: var(--spacing-lg);">
+            <div>
+                <p><strong>Computer:</strong> {{ maintenance_request.computer.brand }} {{ maintenance_request.computer.model }}</p>
+                <p><strong>Serial Number:</strong> {{ maintenance_request.computer.serialNumber }}</p>
+                <p><strong>Requester:</strong> {{ maintenance_request.requester.fullName }}</p>
+                <p><strong>Technician:</strong> {{ maintenance_request.technician ? maintenance_request.technician.fullName : 'Unassigned' }}</p>
+            </div>
+            <div>
+                <p><strong>Priority:</strong> <span class="badge badge-{{ maintenance_request.priority|lower }}">{{ maintenance_request.priority }}</span></p>
+                <p><strong>Status:</strong> <span class="badge badge-{{ maintenance_request.status|lower|replace({' ': '-'}) }}">{{ maintenance_request.status }}</span></p>
+                <p><strong>Estimated Cost:</strong> {{ maintenance_request.estimatedCost ? '$' ~ maintenance_request.estimatedCost : 'N/A' }}</p>
+                <p><strong>Created:</strong> {{ maintenance_request.createdAt|date('Y-m-d H:i') }}</p>
+                {% if maintenance_request.completedAt %}
+                <p><strong>Completed:</strong> {{ maintenance_request.completedAt|date('Y-m-d H:i') }}</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div style="margin-top: var(--spacing-xl);">
+            <h3>Description</h3>
+            <p style="color: var(--text-secondary); white-space: pre-wrap;">{{ maintenance_request.description }}</p>
+        </div>
+    </div>
+
+    <div class="card" style="margin-top: var(--spacing-lg);">
+        <h3 class="card-title">Activity History</h3>
+        <div class="table-container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Action</th>
+                        <th>Description</th>
+                        <th>By</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for history in maintenance_request.histories %}
+                    <tr>
+                        <td>{{ history.createdAt|date('Y-m-d H:i') }}</td>
+                        <td><span class="badge badge-info">{{ history.action }}</span></td>
+                        <td>{{ history.description }}</td>
+                        <td>{{ history.createdBy }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center" style="color: var(--text-muted);">No activity history</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <a href="{{ path('app_maintenance_index') }}" class="btn btn-secondary" style="margin-top: var(--spacing-lg);">← Back to List</a>
+</div>
+{% endblock %}
